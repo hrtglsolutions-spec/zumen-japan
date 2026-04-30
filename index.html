@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>図面アウトソーシングサービス | TGL Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #112240;
+    --navy-light: #1A3560;
+    --accent: #E8B84B;
+    --accent-light: #F5D58A;
+    --sky: #4AADDC;
+    --sky-light: #A8D8EE;
+    --white: #FFFFFF;
+    --offwhite: #F7F9FC;
+    --gray-light: #E8ECF2;
+    --gray-mid: #9BA8BC;
+    --text-dark: #0A1628;
+    --text-mid: #3D5070;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,22,40,0.97);
+    backdrop-filter: blur(10px);
+    padding: 0 40px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(232,184,75,0.2);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo-mark {
+    width: 38px; height: 38px;
+    background: var(--accent);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-logo-text {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--white);
+    letter-spacing: 0.3px;
+  }
+
+  .nav-logo-sub {
+    font-size: 10px;
+    color: var(--accent-light);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: var(--navy) !important;
+    font-weight: 700 !important;
+    padding: 8px 20px;
+    border-radius: 4px;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--accent-light) !important; }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0 60px;
+  }
+
+  .hero-bg-photo {
+    position: absolute;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1600&q=60') center/cover no-repeat;
+    opacity: 0.08;
+  }
+
+  .hero-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(74,173,220,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(74,173,220,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-bg-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,184,75,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+
+  .hero-bg-glow2 {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(74,173,220,0.1) 0%, transparent 70%);
+    bottom: -100px; left: 100px;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(232,184,75,0.1);
+    border: 1px solid rgba(232,184,75,0.3);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  .hero h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 700;
+    font-size: clamp(28px, 3.5vw, 52px);
+    line-height: 1.35;
+    color: var(--white);
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.85;
+    margin-bottom: 40px;
+    max-width: 480px;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 14px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover {
+    border-color: rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.06);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 36px;
+    margin-top: 48px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .hero-stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    display: block;
+  }
+
+  .hero-stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+    display: block;
+    letter-spacing: 0.5px;
+  }
+
+  /* Hero Visual */
+  .hero-visual {
+    position: relative;
+  }
+
+  .blueprint-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(74,173,220,0.25);
+    border-radius: 8px;
+    padding: 28px;
+    position: relative;
+  }
+
+  .blueprint-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .blueprint-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sky);
+  }
+
+  .blueprint-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #4CAF50;
+  }
+
+  .blueprint-status::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: #4CAF50;
+    border-radius: 50%;
+  }
+
+  .blueprint-grid {
+    background-image:
+      linear-gradient(rgba(74,173,220,0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(74,173,220,0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+    height: 220px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .blueprint-shape {
+    position: absolute;
+    border: 1.5px solid rgba(74,173,220,0.6);
+  }
+
+  .bp-rect1 { top: 20px; left: 20px; width: 140px; height: 80px; }
+  .bp-rect2 { top: 20px; left: 180px; width: 80px; height: 80px; }
+  .bp-rect3 { top: 120px; left: 20px; width: 220px; height: 50px; }
+  .bp-rect4 { top: 40px; right: 20px; width: 60px; height: 140px; }
+
+  .bp-dim {
+    position: absolute;
+    background: var(--accent);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 9px;
+    color: var(--navy);
+    padding: 2px 5px;
+    border-radius: 2px;
+    font-weight: 600;
+  }
+
+  .bp-dim1 { top: 55px; left: 50px; }
+  .bp-dim2 { top: 180px; left: 80px; }
+  .bp-dim3 { top: 50px; right: 30px; }
+
+  .blueprint-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+
+  .metric-pill {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .metric-pill-val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+
+  .metric-pill-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.45);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .floating-badge {
+    position: absolute;
+    background: var(--accent);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 4px;
+    top: -16px; right: 20px;
+    letter-spacing: 0.3px;
+  }
+
+  /* SECTION BASE */
+  section { padding: 100px 0; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(22px, 2.5vw, 38px);
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+  }
+
+  .section-desc {
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    max-width: 540px;
+  }
+
+  /* PROBLEMS */
+  .problems { background: var(--offwhite); }
+
+  .problems-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .problem-card {
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: 8px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .problem-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(10,22,40,0.1);
+  }
+
+  .problem-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+  }
+
+  .problem-icon {
+    width: 44px; height: 44px;
+    background: rgba(232,184,75,0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  .problem-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  .problem-card p {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  /* PROBLEM CARD IMAGE */
+  .problem-img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  /* SERVICE CARD IMAGE */
+  .service-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  /* STRENGTH CARD IMAGE */
+  .strength-img-wrap {
+    flex-shrink: 0;
+    width: 100px;
+    height: 100px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 0;
+  }
+
+  .strength-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+  }
+
+  /* FLOW STEP IMAGE */
+  .flow-step-img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--accent);
+    margin: 0 auto 16px;
+    display: block;
+  }
+
+  /* SERVICES */
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 64px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .service-card {
+    border: 1px solid var(--gray-light);
+    border-radius: 8px;
+    padding: 32px 28px;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .service-card:hover {
+    border-color: var(--accent);
+    background: rgba(232,184,75,0.03);
+  }
+
+  .service-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .service-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  .service-card p {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .service-tag {
+    background: var(--offwhite);
+    border: 1px solid var(--gray-light);
+    color: var(--text-mid);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 3px;
+  }
+
+  /* STRENGTHS */
+  .strengths { background: var(--navy); }
+  .strengths .section-title { color: var(--white); }
+  .strengths .section-desc { color: rgba(255,255,255,0.55); }
+
+  .strengths-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .strength-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 36px 32px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+
+  .strength-card:hover {
+    border-color: rgba(232,184,75,0.35);
+  }
+
+  .strength-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: rgba(232,184,75,0.2);
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 60px;
+  }
+
+  .strength-body h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  .strength-body p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.8;
+  }
+
+  .strength-highlight {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* FLOW */
+  .flow { background: var(--offwhite); }
+
+  .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-top: 56px;
+    position: relative;
+  }
+
+  .flow-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: calc(10% + 16px);
+    right: calc(10% + 16px);
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--sky) 100%);
+    z-index: 0;
+  }
+
+  .flow-step {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    padding: 0 12px;
+  }
+
+  .flow-step-num {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--accent);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    position: relative;
+    border: 3px solid var(--accent);
+  }
+
+  .flow-step h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  .flow-step p {
+    font-size: 12px;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  /* PROJECT CATEGORIES */
+  .proj-categories {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 32px 0 48px;
+  }
+
+  .proj-cat-btn {
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid var(--gray-light);
+    background: transparent;
+    color: var(--text-mid);
+    transition: all 0.2s;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+
+  .proj-cat-btn.active,
+  .proj-cat-btn:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+  }
+
+  /* FEATURED PROJECT (hero card) */
+  .proj-featured {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--gray-light);
+    margin-bottom: 28px;
+    transition: box-shadow 0.2s;
+  }
+
+  .proj-featured:hover {
+    box-shadow: 0 16px 48px rgba(10,22,40,0.12);
+  }
+
+  .proj-img-wrap {
+    position: relative;
+    overflow: hidden;
+    background: var(--navy);
+  }
+
+  .proj-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+    opacity: 0.85;
+  }
+
+  .proj-featured:hover .proj-img-wrap img { transform: scale(1.04); }
+
+  .proj-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(10,22,40,0.5) 0%, transparent 60%);
+  }
+
+  .proj-img-badge {
+    position: absolute;
+    top: 20px; left: 20px;
+    background: var(--accent);
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 2px;
+  }
+
+  .proj-img-scale {
+    position: absolute;
+    bottom: 20px; left: 20px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    background: rgba(0,0,0,0.4);
+    padding: 5px 12px;
+    border-radius: 4px;
+    backdrop-filter: blur(4px);
+  }
+
+  .proj-info {
+    padding: 40px;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .proj-cat-tag {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--sky);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .proj-name {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.45;
+    margin-bottom: 14px;
+  }
+
+  .proj-location {
+    font-size: 12px;
+    color: var(--gray-mid);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .proj-desc {
+    font-size: 13.5px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 24px;
+    flex-grow: 1;
+  }
+
+  .proj-scope {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+
+  .scope-tag {
+    background: rgba(74,173,220,0.08);
+    border: 1px solid rgba(74,173,220,0.2);
+    color: #1A7FA8;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+
+  .proj-kpis {
+    display: flex;
+    gap: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--gray-light);
+  }
+
+  .proj-kpi-val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+  }
+
+  .proj-kpi-label {
+    font-size: 11px;
+    color: var(--gray-mid);
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* SMALL PROJECT GRID */
+  .proj-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .proj-small-card {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--gray-light);
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .proj-small-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(10,22,40,0.1);
+    border-color: rgba(232,184,75,0.35);
+  }
+
+  .proj-small-img {
+    height: 180px;
+    overflow: hidden;
+    background: var(--navy);
+    position: relative;
+  }
+
+  .proj-small-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    transition: transform 0.4s ease, opacity 0.3s;
+  }
+
+  .proj-small-card:hover .proj-small-img img {
+    transform: scale(1.06);
+    opacity: 0.95;
+  }
+
+  .proj-small-cat {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: rgba(10,22,40,0.75);
+    color: var(--sky-light);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+  }
+
+  .proj-small-body {
+    padding: 20px;
+    background: var(--white);
+  }
+
+  .proj-small-name {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    line-height: 1.45;
+  }
+
+  .proj-small-desc {
+    font-size: 12px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .proj-small-stats {
+    display: flex;
+    gap: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--gray-light);
+  }
+
+  .proj-small-stat-val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+
+  .proj-small-stat-label {
+    font-size: 10px;
+    color: var(--gray-mid);
+    display: block;
+  }
+
+  /* MORE PROJECTS BANNER */
+  .proj-more-banner {
+    background: var(--offwhite);
+    border: 1px solid var(--gray-light);
+    border-radius: 10px;
+    padding: 28px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .proj-more-text strong {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .proj-more-text span {
+    font-size: 13px;
+    color: var(--text-mid);
+  }
+
+  .proj-logo-strip {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .proj-logo-pill {
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-mid);
+    white-space: nowrap;
+  }
+
+  /* CASES */
+  .case-result-label {
+    font-size: 11px;
+    color: var(--text-mid);
+    display: block;
+    margin-top: 4px;
+  }
+
+
+  /* JAPAN PROJECTS */
+  .japan-projects {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FC 100%);
+    border-top: 1px solid var(--gray-light);
+    border-bottom: 1px solid var(--gray-light);
+  }
+
+  .jp-trust-banner {
+    margin-top: 44px;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 12px;
+    padding: 34px 38px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 32px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .jp-trust-banner::after {
+    content: '';
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    right: -120px;
+    top: -160px;
+    background: radial-gradient(circle, rgba(232,184,75,0.16), transparent 68%);
+  }
+
+  .jp-trust-banner h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 24px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .jp-trust-banner p {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.9;
+    position: relative;
+    z-index: 1;
+  }
+
+  .jp-trust-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .jp-trust-stat {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 18px 14px;
+    text-align: center;
+  }
+
+  .jp-trust-stat strong {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--accent);
+    font-size: 27px;
+    display: block;
+    line-height: 1.1;
+  }
+
+  .jp-trust-stat span {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    display: block;
+    margin-top: 4px;
+  }
+
+  .jp-project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 34px;
+  }
+
+  .jp-project-card {
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 34px rgba(10,22,40,0.07);
+    transition: all 0.2s ease;
+  }
+
+  .jp-project-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(232,184,75,0.45);
+    box-shadow: 0 18px 44px rgba(10,22,40,0.12);
+  }
+
+  .jp-project-visual {
+    height: 170px;
+    position: relative;
+    overflow: hidden;
+    background: var(--navy);
+  }
+
+  .jp-project-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.78;
+    transition: transform 0.4s ease;
+  }
+
+  .jp-project-card:hover .jp-project-visual img {
+    transform: scale(1.06);
+  }
+
+  .jp-project-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--accent);
+    color: var(--navy);
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 2px;
+  }
+
+  .jp-project-body {
+    padding: 22px;
+  }
+
+  .jp-project-body h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 17px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+  }
+
+  .jp-project-body p {
+    font-size: 12.5px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .jp-project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .jp-project-tags span {
+    font-size: 10.5px;
+    color: #1A7FA8;
+    background: rgba(74,173,220,0.08);
+    border: 1px solid rgba(74,173,220,0.2);
+    border-radius: 3px;
+    padding: 4px 8px;
+    font-weight: 500;
+  }
+
+  .jp-nda-note {
+    margin-top: 22px;
+    padding: 16px 18px;
+    background: rgba(232,184,75,0.09);
+    border: 1px solid rgba(232,184,75,0.28);
+    border-radius: 8px;
+    color: var(--text-mid);
+    font-size: 12.5px;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 900px) {
+    .jp-trust-banner { grid-template-columns: 1fr; }
+    .jp-trust-stats { grid-template-columns: 1fr 1fr 1fr; }
+    .jp-project-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 560px) {
+    .jp-trust-stats { grid-template-columns: 1fr; }
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--navy);
+    text-align: center;
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(74,173,220,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(74,173,220,0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .cta-inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta-section .section-title {
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .cta-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,0.55);
+    max-width: 480px;
+    margin: 0 auto 40px;
+    line-height: 1.8;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .cta-note {
+    margin-top: 24px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* FOOTER */
+  footer {
+    background: #050D1A;
+    color: rgba(255,255,255,0.4);
+    padding: 48px 0 32px;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--white);
+  }
+
+  .footer-brand span {
+    color: var(--accent);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 12px;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--white); }
+
+  .footer-copy {
+    font-size: 12px;
+    width: 100%;
+    text-align: center;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin-top: 8px;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content { animation: fadeUp 0.7s ease forwards; }
+  .hero-visual { animation: fadeUp 0.7s 0.2s ease both; }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; padding: 0 24px; }
+    .hero-visual { display: none; }
+    .container { padding: 0 24px; }
+    .problems-grid { grid-template-columns: repeat(2, 1fr); }
+    .services-header { grid-template-columns: 1fr; gap: 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .strengths-grid { grid-template-columns: 1fr; }
+    .flow-steps { grid-template-columns: 1fr; }
+    .flow-steps::before { display: none; }
+    .cases-grid { grid-template-columns: 1fr; }
+    .proj-featured { grid-template-columns: 1fr; }
+    .proj-featured .proj-img-wrap { min-height: 220px !important; }
+    .proj-grid-3 { grid-template-columns: 1fr !important; }
+    .proj-more-banner { flex-direction: column; align-items: flex-start; }
+    .proj-logo-strip { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="https://tgl-sol.com/" class="nav-logo">
+    <div class="nav-logo-mark">TGL</div>
+    <div>
+      <div class="nav-logo-text">TGL Solutions</div>
+      <div class="nav-logo-sub">建設DX リーディングカンパニー</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">サービス</a></li>
+    <li><a href="#strengths">強み</a></li>
+    <li><a href="#flow">対応フロー</a></li>
+    <li><a href="#cases">実績プロジェクト</a></li>
+    <li><a href="#japan-projects">日本向け実績</a></li>
+    <li><a href="#contact" class="nav-cta">無料相談</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-photo"></div>
+  <div class="hero-bg-grid"></div>
+  <div class="hero-bg-glow"></div>
+  <div class="hero-bg-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-tag">図面アウトソーシングサービス</div>
+      <h1>
+        図面作業の<em>コスト・品質・納期</em><br>すべての課題を解決
+      </h1>
+      <p class="hero-desc">
+        TGL Solutionsは、CAD/BIM図面作成をはじめとする建設設計業務のアウトソーシングを提供しています。250名以上のエンジニアが、高品質・低コスト・短納期でお客様の業務を支援します。
+      </p>
+      <div class="hero-cta-group">
+        <a href="#contact" class="btn-primary">&#x2709; 無料相談はこちら</a>
+        <a href="#services" class="btn-outline">サービスを見る →</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <span class="hero-stat-num">250+</span>
+          <span class="hero-stat-label">専門エンジニア</span>
+        </div>
+        <div>
+          <span class="hero-stat-num">15+</span>
+          <span class="hero-stat-label">年の実績</span>
+        </div>
+        <div>
+          <span class="hero-stat-num">50+</span>
+          <span class="hero-stat-label">対応プロジェクト</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="floating-badge">ISO準拠プロセス</div>
+      <div class="blueprint-card" style="overflow:hidden; position:relative;">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700&q=70"
+          alt="BIM 3D Building"
+          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.13;z-index:0;">
+        <div style="position:relative;z-index:1;">
+        <div class="blueprint-header">
+          <div class="blueprint-title">CAD / BIM 図面作成</div>
+          <div class="blueprint-status">処理中</div>
+        </div>
+        <div class="blueprint-grid">
+          <div class="blueprint-shape bp-rect1"></div>
+          <div class="blueprint-shape bp-rect2"></div>
+          <div class="blueprint-shape bp-rect3"></div>
+          <div class="blueprint-shape bp-rect4"></div>
+          <div class="bp-dim bp-dim1">6,500mm</div>
+          <div class="bp-dim bp-dim2">12,000mm</div>
+          <div class="bp-dim bp-dim3">4,200mm</div>
+        </div>
+        <div class="blueprint-metrics">
+          <div class="metric-pill">
+            <span class="metric-pill-val">40%</span>
+            <span class="metric-pill-label">コスト削減</span>
+          </div>
+          <div class="metric-pill">
+            <span class="metric-pill-val">99%</span>
+            <span class="metric-pill-label">品質満足度</span>
+          </div>
+          <div class="metric-pill">
+            <span class="metric-pill-val">2週</span>
+            <span class="metric-pill-label">納期短縮</span>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMS -->
+<section class="problems" id="problems">
+  <div class="container">
+    <div class="section-tag">こんな課題はありませんか</div>
+    <h2 class="section-title">建設・設計業界が直面する<br>4つの深刻な課題</h2>
+    <div class="problems-grid">
+      <div class="problem-card">
+        <img class="problem-img" src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=500&q=75" alt="人材不足">
+        <div class="problem-icon">👷</div>
+        <h3>図面人材の不足</h3>
+        <p>CAD・BIMの専門技術者が確保できず、社内リソースが常に逼迫している。</p>
+      </div>
+      <div class="problem-card">
+        <img class="problem-img" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=500&q=75" alt="コスト増加">
+        <div class="problem-icon">💴</div>
+        <h3>人件費の増大</h3>
+        <p>国内の人件費高騰により、設計コストが年々増加し、利益率が圧迫されている。</p>
+      </div>
+      <div class="problem-card">
+        <img class="problem-img" src="https://images.unsplash.com/photo-1503551723145-6c040742065b?w=500&q=75" alt="品質ばらつき">
+        <div class="problem-icon">📐</div>
+        <h3>品質のばらつき</h3>
+        <p>担当者によって図面の品質・精度が異なり、手戻りや修正対応に時間を取られている。</p>
+      </div>
+      <div class="problem-card">
+        <img class="problem-img" src="https://images.unsplash.com/photo-1506784365847-bbad939e9335?w=500&q=75" alt="納期プレッシャー">
+        <div class="problem-icon">📅</div>
+        <h3>納期プレッシャー</h3>
+        <p>工期の短縮化が進む中、図面作成が追いつかず、プロジェクト全体が遅延するリスクがある。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <div class="section-tag">サービス内容</div>
+        <h2 class="section-title">建設設計業務を<br>ワンストップでサポート</h2>
+      </div>
+      <p class="section-desc">
+        TGL Solutionsは、CAD図面作成からBIM変換、データ変換まで、建設・設計業務に関わるあらゆる図面作業を幅広く対応しています。お客様のニーズに合わせたカスタマイズも可能です。
+      </p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <img class="service-img" src="https://images.unsplash.com/photo-1618761714954-0b8cd0026356?w=500&q=75" alt="CAD図面作成">
+        <span class="service-num">01</span>
+        <h3>CAD図面作成</h3>
+        <p>平面図・立面図・断面図・施工図など、あらゆる建築・設備図面をAutoCAD等で高精度に作成します。</p>
+        <div class="service-tags">
+          <span class="service-tag">AutoCAD</span>
+          <span class="service-tag">施工図</span>
+          <span class="service-tag">意匠図</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <img class="service-img" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=500&q=75" alt="BIM図面">
+        <span class="service-num">02</span>
+        <h3>BIM図面・モデリング</h3>
+        <p>Revit・ArchiCAD等を使用した3Dモデル作成、BIM図面の出力、数量算出まで一括対応します。</p>
+        <div class="service-tags">
+          <span class="service-tag">Revit</span>
+          <span class="service-tag">3Dモデル</span>
+          <span class="service-tag">数量算出</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <img class="service-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=75" alt="Shop Drawing">
+        <span class="service-num">03</span>
+        <h3>Shop Drawing作成</h3>
+        <p>施工現場で実際に使用するための詳細なShop Drawingを作成。精度と視認性を重視した図面品質を提供します。</p>
+        <div class="service-tags">
+          <span class="service-tag">詳細図</span>
+          <span class="service-tag">製作図</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <img class="service-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&q=75" alt="データ変換">
+        <span class="service-num">04</span>
+        <h3>データ変換サービス</h3>
+        <p>PDF・紙図面からCADへのトレース変換、CADからBIMへの変換など、高精度な編集可能データに変換します。</p>
+        <div class="service-tags">
+          <span class="service-tag">PDF→CAD</span>
+          <span class="service-tag">CAD→BIM</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <img class="service-img" src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=500&q=75" alt="図面修正">
+        <span class="service-num">05</span>
+        <h3>図面修正・更新</h3>
+        <p>設計変更や法規対応による図面の修正・更新作業を迅速に対応。大量修正にも対応可能です。</p>
+        <div class="service-tags">
+          <span class="service-tag">設計変更</span>
+          <span class="service-tag">法規対応</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <img class="service-img" src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=500&q=75" alt="竣工図">
+        <span class="service-num">06</span>
+        <h3>竣工図・既存図作成</h3>
+        <p>現地調査データをもとに竣工図・現況図を作成。将来の改修・リノベーションに役立つ正確な図面を提供します。</p>
+        <div class="service-tags">
+          <span class="service-tag">竣工図</span>
+          <span class="service-tag">現況調査</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRENGTHS -->
+<section class="strengths" id="strengths">
+  <div class="container">
+    <div class="section-tag">TGLが選ばれる理由</div>
+    <h2 class="section-title">単なる外注ではなく、<br>パートナーとして共に成長</h2>
+    <p class="section-desc">高品質・低コスト・短納期を同時に実現。ISOに準拠したプロセス管理と自社ツールで、一貫した品質をお届けします。</p>
+    <div class="strengths-grid">
+      <div class="strength-card">
+        <div class="strength-num">01</div>
+        <div class="strength-img-wrap">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=300&q=75" alt="エンジニアチーム">
+        </div>
+        <div class="strength-body">
+          <span class="strength-highlight">250+ エンジニア</span>
+          <h3>豊富な専門人材</h3>
+          <p>CAD・BIM・構造・設備など各分野の専門エンジニアが250名以上在籍。大規模プロジェクトや緊急案件にも対応できる体制を整えています。</p>
+        </div>
+      </div>
+      <div class="strength-card">
+        <div class="strength-num">02</div>
+        <div class="strength-img-wrap">
+          <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=300&q=75" alt="コスト削減">
+        </div>
+        <div class="strength-body">
+          <span class="strength-highlight">最大40% コスト削減</span>
+          <h3>高品質 × 低コストの実現</h3>
+          <p>ベトナム拠点による最適なコスト構造で、国内発注比で最大40%のコスト削減を実現。品質と価格を両立します。</p>
+        </div>
+      </div>
+      <div class="strength-card">
+        <div class="strength-num">03</div>
+        <div class="strength-img-wrap">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=300&q=75" alt="ISO品質管理">
+        </div>
+        <div class="strength-body">
+          <span class="strength-highlight">ISO 9001 / 27001</span>
+          <h3>標準化された品質管理</h3>
+          <p>ISO準拠の品質管理プロセスを全案件に適用。複数のQCチェックポイントを設け、ミスの流出ゼロを目指した体制を構築しています。</p>
+        </div>
+      </div>
+      <div class="strength-card">
+        <div class="strength-num">04</div>
+        <div class="strength-img-wrap">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=300&q=75" alt="自社ツール・DX">
+        </div>
+        <div class="strength-body">
+          <span class="strength-highlight">自社ツール活用</span>
+          <h3>テクノロジーで生産性向上</h3>
+          <p>独自開発のDXツールやAI技術を活用し、作業効率を大幅に向上。従来の手作業に比べ、納期を平均30%短縮することが可能です。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="flow" id="flow">
+  <div class="container">
+    <div style="text-align: center; margin-bottom: 16px;">
+      <div class="section-tag">対応フロー</div>
+      <h2 class="section-title">ご発注から納品までの流れ</h2>
+      <p class="section-desc" style="margin: 0 auto;">ご相談から最短3営業日で着手可能。スムーズなコミュニケーションで、ストレスのない発注体験を提供します。</p>
+    </div>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <img class="flow-step-img" src="https://images.unsplash.com/photo-1565688534245-05d6b5be184a?w=200&q=75" alt="ヒアリング">
+        <h3>ヒアリング</h3>
+        <p>ご要件・ご予算・納期のご確認。無料でご相談いただけます。</p>
+      </div>
+      <div class="flow-step">
+        <img class="flow-step-img" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=200&q=75" alt="計画・見積">
+        <h3>計画・見積</h3>
+        <p>専任担当者が最適な作業プランと見積書をご提示します。</p>
+      </div>
+      <div class="flow-step">
+        <img class="flow-step-img" src="https://images.unsplash.com/photo-1618761714954-0b8cd0026356?w=200&q=75" alt="図面作業">
+        <h3>図面作業</h3>
+        <p>専門エンジニアチームが高精度・高速で作業を進めます。</p>
+      </div>
+      <div class="flow-step">
+        <img class="flow-step-img" src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=200&q=75" alt="品質チェック">
+        <h3>品質チェック</h3>
+        <p>複数段階のQCレビューで品質を徹底的に確認します。</p>
+      </div>
+      <div class="flow-step">
+        <img class="flow-step-img" src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?w=200&q=75" alt="納品">
+        <h3>納品</h3>
+        <p>指定形式でデータを納品。修正対応も迅速に行います。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS SHOWCASE -->
+<section id="cases" style="padding: 100px 0;">
+  <div class="container">
+    <div class="section-tag">実績プロジェクト</div>
+    <h2 class="section-title">500件以上の実績が証明する<br>TGLのBIM・CAD技術力</h2>
+    <p class="section-desc" style="margin-bottom: 0;">空港・商業施設・工場・住宅など、あらゆる建築タイプで国際水準のBIM・CAD図面業務を遂行。日本・ベトナム・米国のグローバルプロジェクトに対応しています。</p>
+
+    <!-- FEATURED: Long Thanh Airport -->
+    <div style="margin-top: 52px; margin-bottom: 28px;">
+      <div class="proj-featured">
+        <div class="proj-img-wrap" style="min-height: 360px;">
+          <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80" alt="Long Thanh International Airport">
+          <div class="proj-img-overlay"></div>
+          <div class="proj-img-badge">&#11088; フィーチャードプロジェクト</div>
+          <div class="proj-img-scale">延床面積 672,752 m²</div>
+        </div>
+        <div class="proj-info">
+          <div>
+            <span class="proj-cat-tag">&#9992; インフラ・空港</span>
+            <div class="proj-name">ロンタン国際空港<br>BIMモデリング・施工シミュレーション</div>
+            <div class="proj-location">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              ドンナイ省、ベトナム ／ 2023年
+            </div>
+            <p class="proj-desc">
+              ベトナム最大のインフラプロジェクトであるロンタン国際空港において、TGLは建築・構造・MEP全分野の3Dモデリングと施工工程シミュレーション（4D BIM）を担当。672,752㎡・高さ45.55mの巨大ターミナルを、高精度BIMデータで一気通貫に管理しました。
+            </p>
+            <div class="proj-scope">
+              <span class="scope-tag">3D BIMモデリング</span>
+              <span class="scope-tag">施工シミュレーション</span>
+              <span class="scope-tag">3D干渉チェック</span>
+              <span class="scope-tag">Architecture / Structure / MEP</span>
+            </div>
+          </div>
+          <div class="proj-kpis">
+            <div>
+              <span class="proj-kpi-val">672,752</span>
+              <span class="proj-kpi-label">㎡ — 総床面積</span>
+            </div>
+            <div>
+              <span class="proj-kpi-val">45.55m</span>
+              <span class="proj-kpi-label">建物高さ</span>
+            </div>
+            <div>
+              <span class="proj-kpi-val">100%</span>
+              <span class="proj-kpi-label">BIM納品達成率</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-column grid: Airport2 + Saigon Centre + Industrial -->
+    <div class="proj-grid-3">
+
+      <!-- Tan Son Nhat Airport -->
+      <div class="proj-small-card">
+        <div class="proj-small-img">
+          <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=700&q=80" alt="Tan Son Nhat Airport">
+          <div class="proj-small-cat">空港・インフラ</div>
+        </div>
+        <div class="proj-small-body">
+          <div class="proj-small-name">タンソンニャット国際空港<br>改修BIMプロジェクト</div>
+          <p class="proj-small-desc">3Dモデリング・4Dスケジューリング・数量積算・施工図作成を担当。干渉検出とコンクリート数量算出でコストを最適化。ホーチミン市 ／ 2015〜2018年</p>
+          <div class="proj-small-stats">
+            <div>
+              <span class="proj-small-stat-val">4D</span>
+              <span class="proj-small-stat-label">施工スケジュール管理</span>
+            </div>
+            <div>
+              <span class="proj-small-stat-val">全4部門</span>
+              <span class="proj-small-stat-label">BIM対応分野</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saigon Centre -->
+      <div class="proj-small-card">
+        <div class="proj-small-img">
+          <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=700&q=80" alt="Saigon Centre commercial complex">
+          <div class="proj-small-cat">複合商業施設</div>
+        </div>
+        <div class="proj-small-body">
+          <div class="proj-small-name">サイゴンセンター<br>複合開発BIM全面導入</div>
+          <p class="proj-small-desc">地下6階・ポジウム6棟・タワー3棟、総床面積88,504㎡の大型複合施設。3D干渉調整・4Dスケジュール・コスト積算・施工図を一括対応。</p>
+          <div class="proj-small-stats">
+            <div>
+              <span class="proj-small-stat-val">88,504</span>
+              <span class="proj-small-stat-label">㎡ 総床面積</span>
+            </div>
+            <div>
+              <span class="proj-small-stat-val">3塔</span>
+              <span class="proj-small-stat-label">タワー棟数</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BW Tan Dong Hiep Industrial -->
+      <div class="proj-small-card">
+        <div class="proj-small-img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" alt="BW industrial warehouse factory">
+          <div class="proj-small-cat">工場・産業施設</div>
+        </div>
+        <div class="proj-small-body">
+          <div class="proj-small-name">BWタンドンヒエップ<br>工場BIM（LOD 350〜500）</div>
+          <p class="proj-small-desc">54,334㎡の大型工場。BIM実行計画策定からLOD500モデル・COBie標準ドキュメント・4Dタイムラインまで、フルBIMで完遂。ビンズオン省 ／ 2020〜2021年</p>
+          <div class="proj-small-stats">
+            <div>
+              <span class="proj-small-stat-val">LOD500</span>
+              <span class="proj-small-stat-label">最高精度BIM納品</span>
+            </div>
+            <div>
+              <span class="proj-small-stat-val">54,334</span>
+              <span class="proj-small-stat-label">㎡ 工場面積</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2nd row: Jamila Residential + Hospital -->
+    <div class="proj-grid-3" style="grid-template-columns: 1fr 1fr;">
+
+      <!-- Jamila Residential -->
+      <div class="proj-small-card">
+        <div class="proj-small-img" style="height: 200px;">
+          <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=700&q=80" alt="Jamila Khang Dien residential apartment">
+          <div class="proj-small-cat">住宅・レジデンス</div>
+        </div>
+        <div class="proj-small-body">
+          <div class="proj-small-name">ジャミラ・カンディエン<br>大規模集合住宅BIMプロジェクト</div>
+          <p class="proj-small-desc">114,035㎡・地上24階・地下1階の集合住宅。3D干渉チェック・コンクリート数量算出・Shop Drawing作成・エネルギー解析まで、建築〜MEP全分野をBIMで統合管理。ホーチミン市9区 ／ 2017〜2018年</p>
+          <div class="proj-small-stats">
+            <div>
+              <span class="proj-small-stat-val">114,035</span>
+              <span class="proj-small-stat-label">㎡ 総床面積</span>
+            </div>
+            <div>
+              <span class="proj-small-stat-val">24F</span>
+              <span class="proj-small-stat-label">建物階数</span>
+            </div>
+            <div>
+              <span class="proj-small-stat-val">5項目</span>
+              <span class="proj-small-stat-label">BIMスコープ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- An Giang Hospital -->
+      <div class="proj-small-card">
+        <div class="proj-small-img" style="height: 200px;">
+          <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=700&q=80" alt="Hospital construction BIM">
+          <div class="proj-small-cat">病院・公共施設</div>
+        </div>
+        <div class="proj-small-body">
+          <div class="proj-small-name">アンザン省立病院<br>BIM施工図・コスト積算</div>
+          <p class="proj-small-desc">54,000㎡・地上10階の省立病院。3D空間調整・コスト積算・高品質施工図の作成を担当。医療施設特有の複雑なMEPシステムを精度高くモデリングし、工期内に完納。アンザン省 ／ 竣工2012年</p>
+          <div class="proj-small-stats">
+            <div>
+              <span class="proj-small-stat-val">54,000</span>
+              <span class="proj-small-stat-label">㎡ 病院面積</span>
+            </div>
+            <div>
+              <span class="proj-small-stat-val">10F</span>
+              <span class="proj-small-stat-label">建物階数</span>
+            </div>
+            <div>
+              <span class="proj-small-stat-val">3部門</span>
+              <span class="proj-small-stat-label">BIM対応分野</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- More projects banner -->
+    <div class="proj-more-banner">
+      <div class="proj-more-text">
+        <strong>さらに500件以上のプロジェクト実績</strong>
+        <span>ビエットイン銀行タワー、ドイツハウス、Lego・Heineken工場、Celadon City、Novabeachリゾートなど、国内外の多彩なプロジェクトに対応</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px; flex-shrink: 0;">
+        <div class="proj-logo-strip">
+          <span class="proj-logo-pill">Viettin Bank Tower</span>
+          <span class="proj-logo-pill">German House</span>
+          <span class="proj-logo-pill">Lego Factory</span>
+          <span class="proj-logo-pill">Heineken</span>
+          <span class="proj-logo-pill">Celadon City</span>
+        </div>
+        <a href="#contact" class="btn-primary" style="font-size:13px; padding: 10px 22px;">全実績を問い合わせる →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+
+<!-- JAPAN PROJECTS -->
+<section class="japan-projects" id="japan-projects">
+  <div class="container">
+    <div class="section-tag">日本向け実績</div>
+    <h2 class="section-title">日本品質を前提とした<br>図面・BIM業務の対応実績</h2>
+    <p class="section-desc" style="margin-bottom: 0;">
+      TGL Solutionsは、ベトナム国内案件だけでなく、日本向けのCAD/BIM・図面作業にも対応しています。日本のお客様が求める「正確性・納期遵守・報連相・修正対応力」を重視し、継続的なアウトソーシング体制を構築しています。
+    </p>
+
+    <div class="jp-trust-banner">
+      <div>
+        <h3>日本のお客様に選ばれる理由</h3>
+        <p>
+          東京拠点を持つTGLは、日本企業との連携を前提に、図面品質・情報管理・コミュニケーションの3点を重視しています。案件ごとに作業基準・チェックルール・納品形式を整理し、長期的に安心して任せられる体制を提供します。
+        </p>
+      </div>
+      <div class="jp-trust-stats">
+        <div class="jp-trust-stat">
+          <strong>JP</strong>
+          <span>日本向け対応</span>
+        </div>
+        <div class="jp-trust-stat">
+          <strong>QC</strong>
+          <span>多段階チェック</span>
+        </div>
+        <div class="jp-trust-stat">
+          <strong>NDA</strong>
+          <span>機密情報管理</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="jp-project-grid">
+      <div class="jp-project-card">
+        <div class="jp-project-visual">
+          <img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?w=700&q=80" alt="Japan high-rise building drawing project">
+          <div class="jp-project-badge">JAPAN PROJECT</div>
+        </div>
+        <div class="jp-project-body">
+          <h3>日本向け集合住宅・高層建築<br>CAD図面作成支援</h3>
+          <p>
+            建築・構造・設備図面の作成、修正、整合確認を支援。日本側の図面表現ルールや納品形式に合わせ、反復修正にも柔軟に対応します。
+          </p>
+          <div class="jp-project-tags">
+            <span>建築図</span><span>構造図</span><span>設備図</span><span>図面修正</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="jp-project-card">
+        <div class="jp-project-visual">
+          <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?w=700&q=80" alt="Japanese residential construction BIM project">
+          <div class="jp-project-badge">BIM / REVIT</div>
+        </div>
+        <div class="jp-project-body">
+          <h3>日本向けBIMモデリング・<br>Revitファミリ作成</h3>
+          <p>
+            Revitモデル、ファミリ、属性情報の整理を通じて、設計・施工段階で活用しやすいBIMデータを作成。LODやテンプレート条件にも対応します。
+          </p>
+          <div class="jp-project-tags">
+            <span>Revit</span><span>BIM Model</span><span>Family</span><span>LOD対応</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="jp-project-card">
+        <div class="jp-project-visual">
+          <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=700&q=80" alt="Japan factory facility drawing project">
+          <div class="jp-project-badge">MEP / FACTORY</div>
+        </div>
+        <div class="jp-project-body">
+          <h3>日本向け工場・設備案件<br>MEP図面作業支援</h3>
+          <p>
+            配管・ダクト・電気設備など、複雑なMEP図面の作成・更新を支援。干渉リスクや現場施工性を考慮した図面品質を目指します。
+          </p>
+          <div class="jp-project-tags">
+            <span>MEP</span><span>配管</span><span>ダクト</span><span>設備図</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="jp-project-card">
+        <div class="jp-project-visual">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700&q=80" alt="Japan drawing conversion project">
+          <div class="jp-project-badge">PDF → CAD</div>
+        </div>
+        <div class="jp-project-body">
+          <h3>PDF・スキャン図面からの<br>CADトレース変換</h3>
+          <p>
+            紙図面・PDF・低解像度スキャンを編集可能なCADデータへ再作成。線種、寸法、注記、記号を丁寧に再現し、後工程で使えるデータに整備します。
+          </p>
+          <div class="jp-project-tags">
+            <span>PDF→DWG</span><span>トレース</span><span>旧図面再生</span><span>寸法再現</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="jp-project-card">
+        <div class="jp-project-visual">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=700&q=80" alt="Japan commercial facility CAD BIM project">
+          <div class="jp-project-badge">COMMERCIAL</div>
+        </div>
+        <div class="jp-project-body">
+          <h3>日本向け商業施設・内装案件<br>図面更新・整合確認</h3>
+          <p>
+            商業施設・店舗・内装案件において、平面図・詳細図・仕上げ関連図面の更新を支援。短納期・多修正案件にも対応できるチーム体制を構築します。
+          </p>
+          <div class="jp-project-tags">
+            <span>商業施設</span><span>内装図</span><span>詳細図</span><span>短納期</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="jp-project-card">
+        <div class="jp-project-visual">
+          <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=700&q=80" alt="Japan DX automation CAD BIM project">
+          <div class="jp-project-badge">DX / AUTOMATION</div>
+        </div>
+        <div class="jp-project-body">
+          <h3>日本向け図面業務の<br>標準化・自動化支援</h3>
+          <p>
+            単なる作業代行に留まらず、繰り返し作業の標準化、テンプレート化、チェックルール化を支援。長期的な図面業務の生産性向上につなげます。
+          </p>
+          <div class="jp-project-tags">
+            <span>標準化</span><span>自動化</span><span>テンプレート</span><span>DX</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="jp-nda-note">
+      ※日本向け案件の多くはNDA・守秘義務契約の対象となるため、クライアント名・案件名は非公開としています。詳細実績は商談時に、開示可能な範囲で個別にご説明いたします。
+    </div>
+  </div>
+</section>
+
+
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="section-tag" style="color: var(--accent);">まずは無料でご相談を</div>
+      <h2 class="section-title">図面業務の課題を、<br>一緒に解決しましょう</h2>
+      <p class="cta-desc">
+        お見積りは無料です。現在のお悩みやプロジェクトの詳細をお聞かせいただければ、最適なソリューションをご提案します。
+      </p>
+      <div class="cta-buttons">
+        <a href="https://tgl-sol.com/" class="btn-primary" target="_blank">&#x2709;&nbsp; 無料で相談する</a>
+        <a href="https://tgl-sol.com/" class="btn-outline" target="_blank">会社サイトを見る →</a>
+      </div>
+      <p class="cta-note">&#x2713; 相談無料&nbsp;&nbsp; &#x2713; 最短翌営業日に回答&nbsp;&nbsp; &#x2713; 秘密保持契約（NDA）対応可</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">TGL <span>Solutions</span> JSC</div>
+      <div style="font-size:12px; margin-top:4px;">建設DX リーディングカンパニー</div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="https://tgl-sol.com/" target="_blank">公式サイト</a></li>
+      <li><a href="#services">サービス</a></li>
+      <li><a href="#contact">お問い合わせ</a></li>
+    </ul>
+    <div class="footer-copy">
+      &copy; 2025 TGL Solutions JSC. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
